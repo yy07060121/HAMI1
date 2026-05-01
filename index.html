@@ -1,0 +1,377 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>你好哈密 - 西域咽喉，甜美之城</title>
+    <style>
+        /* --- 全局重置与基础样式 --- */
+        body {
+            font-family: "Microsoft YaHei", "Heiti SC", sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        /* --- 容器通用类 --- */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        /* --- 1. 顶部导航栏样式 --- */
+        .header {
+            background-color: #8B0000; /* 深红色，稳重 */
+            position: sticky; /* 吸顶效果 */
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .nav-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+        .nav-list li {
+            margin: 0 20px;
+        }
+        .nav-list a {
+            display: block;
+            padding: 15px 10px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        .nav-list a:hover {
+            color: #FFD700; /* 鼠标悬停变金色 */
+        }
+
+        /* --- 2. 首页横幅 --- */
+        .banner img {
+            width: 00%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- 3. 章节通用标题 --- */
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            color: #8B0000;
+            margin-bottom: 30px;
+            padding-top: 20px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        /* --- 4. 图文混排样式（用于风光） --- */
+        .nature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        /* 偶数项图片在右，文字在左 */
+        .nature-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        .nature-text {
+            flex: 1;
+            padding: 0 20px;
+        }
+        .nature-text h3 {
+            color: #8B0000;
+            border-left: 5px solid #8B0000;
+            padding-left: 10px;
+        }
+        .nature-img {
+            flex: 1;
+        }
+        .nature-img img {
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        /* --- 5. 美食网格样式 (已修改：图片变大，去掉介绍) --- */
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* 卡片稍微变宽 */
+            gap: 20px;
+        }
+        .food-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .food-card:hover {
+            transform: translateY(-5px);
+        }
+        /* 关键修改：图片高度从 200px 增加到 280px */
+        .food-card img {
+            width: 100%;
+            height: 280px; 
+            object-fit: cover;
+        }
+        .food-info {
+            padding: 15px;
+            text-align: center;
+        }
+        .food-info h4 {
+            margin: 0;
+            color: #8B0000;
+            font-size: 18px;
+            /* 这里移除了 <p> 标签，所以不需要处理段落样式 */
+        }
+
+        /* --- 6. 教育文化样式 --- */
+        #education {
+            background-color: #eef2f5; /* 浅蓝灰背景，区分板块 */
+            padding: 40px 0;
+        }
+        .edu-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .edu-text {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        .edu-images {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .edu-images img {
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 3px solid #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* --- 7. 视频区域 --- */
+        #video {
+            text-align: center;
+            padding: 40px 0;
+            background: #000;
+        }
+        #video h2 {
+            color: #fff;
+            border-color: #fff;
+        }
+        video {
+            max-width: 80%;
+            border: 5px solid #333;
+            border-radius: 8px;
+        }
+
+        /* --- 页脚 --- */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #333;
+            color: #fff;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. 顶部导航栏 -->
+    <header class="header">
+        <nav>
+            <ul class="nav-list">
+                <li><a href="#home">网站首页</a></li>
+                <li><a href="#nature">自然风光</a></li>
+                <li><a href="#food">独特美食</a></li>
+                <li><a href="#education">教育文化</a></li>
+                <li><a href="#video">精彩视频</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 2. 网站首页部分 -->
+    <section id="home">
+        <!-- 横幅大图 -->
+        <div class="banner">
+            <!-- 确保你有 1.jpg 这张图 -->
+            <img src="1.jpg" alt="你好哈密">
+        </div>
+        <!-- 首页文字介绍 -->
+        <div class="container">
+            <h2 class="section-title">西域咽喉，甜美之城</h2>
+            <div style="background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                <p>哈密是新疆维吾尔自治区下辖地级市，地处新疆最东端，是古丝绸之路的咽喉重镇，素有“新疆门户”、“西域咽喉”之称。这里地跨东天山南北，地貌丰富多元，兼具北疆气候特色，也被誉为“新疆缩影”。</p>
+                <p>作为多民族聚居地，汉、维吾尔、哈萨克等39个民族在此繁衍生息，丝路文化、草原文化、民俗文化深度交融。哈密木卡姆、维吾尔刺绣等非遗文化绽放光彩。</p>
+                <p>这里是哈密瓜的故乡，日照充足、昼夜温差大，孕育出香甜多汁的特色瓜果；自然景观雄奇壮阔，巴里坤草原、伊吾胡杨林、大海道雅丹等风光独具魅力，人文底蕴与自然美景相得益彰。</p>
+                <p>如今的哈密，是丝路经济带重要节点城市，也是一座兼具历史厚重感与现代活力的甜美之城。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 自然风光部分 -->
+    <section id="nature" class="container">
+        <h2 class="section-title">自然风光</h2>
+        <!-- 第一组：东天山 -->
+        <div class="nature-item">
+            <div class="nature-text">
+                <h3>东天山风景区</h3>
+                <p>东天山横亘东西，将哈密分为山南山北。这里四季分明，夏季凉爽宜人，是绝佳的避暑胜地。松树塘的松涛阵阵，白石头的神奇地貌，让人流连忘返。</p>
+            </div>
+            <div class="nature-img">
+                <!-- 假设你有 2.jpg -->
+                <img src="3.jpg" alt="东天山">
+            </div>
+        </div>
+        <!-- 第二组：巴里坤草原 -->
+        <div class="nature-item">
+            <div class="nature-text">
+                <h3>巴里坤草原</h3>
+                <p>巴里坤草原是新疆三大草原之一，拥有“天山淞雪”、“镜泉宿月”等巴里坤八景。湖水清澈，牛羊成群，远处的雪山与近处的毡房构成了一幅绝美的画卷。</p>
+            </div>
+            <div class="nature-img">
+                <!-- 假设你有 3.jpg -->
+                <img src="4.jpg" alt="巴里坤草原">
+            </div>
+        </div>
+        <!-- 第三组：大海道 -->
+        <div class="nature-item">
+            <div class="nature-text">
+                <h3>大海道雅丹</h3>
+                <p>大海道是古丝绸之路上最富传奇色彩的一段，也是目前国内一级雅丹地貌分布最集中、形态最丰富的区域。这里苍凉、雄浑，是探险者和摄影家的天堂。</p>
+            </div>
+            <div class="nature-img">
+                <!-- 假设你有 4.jpg -->
+                <img src="5.jpg" alt="大海道">
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 独特美食部分 (已修改：只保留名字，图片变大) -->
+    <section id="food" style="background-color: #fff; padding-bottom: 40px;">
+        <div class="container">
+            <h2 class="section-title">独特美食</h2>
+            <!-- 移除了介绍文字 -->
+            <div class="food-grid">
+                <!-- 图7：哈密瓜 -->
+                <div class="food-card">
+                    <img src="6.jpg" alt="哈密瓜">
+                    <div class="food-info">
+                        <h4>哈密瓜</h4>
+                        <!-- 移除了 <p> 甘甜如蜜... </p> -->
+                    </div>
+                </div>
+                <!-- 图8：羊肉焖饼子 -->
+                <div class="food-card">
+                    <img src="7.jpg" alt="羊肉焖饼子">
+                    <div class="food-info">
+                        <h4>羊肉焖饼子</h4>
+                    </div>
+                </div>
+                <!-- 图9：大盘鸡 -->
+                <div class="food-card">
+                    <img src="8.jpg" alt="大盘鸡">
+                    <div class="food-info">
+                        <h4>大盘鸡</h4>
+                    </div>
+                </div>
+                <!-- 图10：椒麻鸡 -->
+                <div class="food-card">
+                    <img src="9.jpg" alt="椒麻鸡">
+                    <div class="food-info">
+                        <h4>椒麻鸡</h4>
+                    </div>
+                </div>
+                <!-- 图11：馕坑肉 -->
+                <div class="food-card">
+                    <img src="10.jpg" alt="馕炕肉">
+                    <div class="food-info">
+                        <h4>馕炕肉</h4>
+                    </div>
+                </div>
+                <!-- 图12：馕 -->
+                <div class="food-card">
+                    <img src="11.jpg" alt="馕">
+                    <div class="food-info">
+                        <h4>馕</h4>
+                    </div>
+                </div>
+                <!-- 图13：炒米粉 -->
+                <div class="food-card">
+                    <img src="12.jpg" alt="炒米粉">
+                    <div class="food-info">
+                        <h4>炒米粉</h4>
+                    </div>
+                </div>
+                <!-- 图14：过油肉拌面 -->
+                <div class="food-card">
+                    <img src="13.jpg" alt="过油肉拌面">
+                    <div class="food-info">
+                        <h4>过油肉拌面</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 教育文化部分 -->
+    <section id="education">
+        <div class="container">
+            <h2 class="section-title">教育文化</h2>
+            <div class="edu-content">
+                <div class="edu-text">
+                    <h3>我的母校：哈密市第二中学</h3>
+                    <p>我的高中哈密市第二中学始建于1945年，1994年起专往高中办学，是哈密市直属的自治区示范性高级中学，也是多所国内顶尖高校的优质生源基地，是哈密基础教育的标杆学校。</p>
+                    <p>这里承载了许多我美好而珍贵的回忆。这里有严谨的学风、温暖的师生情，是我成长的起点，也是心底永远牵挂的地方。时光流转，依旧怀念在二中的岁岁年年，感恩这段青春岁月。</p>
+                </div>
+                <div class="edu-images">
+                    <!-- 假设你有 edu1.jpg, edu2.jpg, edu3.jpg -->
+                    <img src="14.jpg" alt="校园风景1">
+                    <img src="15.jpg" alt="校园风景2">
+                    <img src="16.jpg" alt="校园风景3">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. 精彩视频部分 -->
+    <section id="video">
+        <h2 class="section-title">精彩视频</h2>
+        <!-- 确保你有一个叫 1.mp4 的视频文件 -->
+        <video controls>
+            <source src="1.mp4" type="video/mp4">
+            您的浏览器不支持视频播放。
+        </video>
+    </section>
+
+    <!-- 7. 页脚 -->
+    <footer>
+        <p> &copy; 2026 HOUZIYU</p>
+    </footer>
+
+</body>
+</html>
